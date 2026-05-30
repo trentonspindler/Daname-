@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="description" content="MONIKER — discover the larger-than-life nickname you were born to wear. A novelty AI experience by Vanta Interactive." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MONIKER" />
+  <meta property="og:title" content="MONIKER" />
+  <meta property="og:description" content="Discover the larger-than-life nickname you were born to wear." />
+  <meta property="og:type" content="website" />
+  <title>MONIKER — Find Your Nickname</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0f'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23d4af37' font-family='Georgia'%3EM%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MONIKER</span>
+    </div>
+    <span class="brand-studio">by Vanta Interactive</span>
+  </header>
+
+  <main class="stage">
+
+    <!-- ===== SCREEN 1: INTRO ===== -->
+    <section class="screen screen--intro is-active" id="screen-intro" aria-label="Welcome">
+      <div class="intro-badge">AI&nbsp;VISION&nbsp;ENGINE&nbsp;·&nbsp;v1.0</div>
+      <h1 class="hero-title">Find the nickname<br />you were <em>born</em> to wear.</h1>
+      <p class="hero-sub">
+        Snap a photo. Our vision engine reads the room — your energy, your style, your aura —
+        and crowns you with one unforgettable, larger-than-life nickname.
+      </p>
+      <button class="btn btn--primary btn--lg" id="start-btn">
+        Get My Moniker
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 5.5 20 12l-6.5 6.5-1.4-1.42L16.17 13H4v-2h12.17l-4.07-4.08z"/></svg>
+      </button>
+      <ul class="trust-row">
+        <li>✦ 100% for fun</li>
+        <li>✦ Photos never stored</li>
+        <li>✦ Free to play</li>
+      </ul>
+    </section>
+
+    <!-- ===== SCREEN 2: DETAILS + PHOTO ===== -->
+    <section class="screen screen--form" id="screen-form" aria-label="Your details">
+      <div class="step-rail"><span class="dot is-on"></span><span class="dot is-on"></span><span class="dot"></span></div>
+      <h2 class="screen-title">A few details</h2>
+      <p class="screen-lede">We'll send your official Moniker Card to your inbox.</p>
+
+      <form id="moniker-form" novalidate>
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Jordan Avery" required />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+        </label>
+
+        <div class="photo-zone" id="photo-zone">
+          <input type="file" id="photo-input" accept="image/*" capture="user" hidden />
+          <div class="photo-empty" id="photo-empty">
+            <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            <strong>Take or upload a photo</strong>
+            <span>Tap to open your camera or choose a file</span>
+          </div>
+          <div class="photo-preview" id="photo-preview" hidden>
+            <img id="preview-img" alt="Your selected photo" />
+            <button type="button" class="photo-retake" id="retake-btn" aria-label="Choose a different photo">Change photo</button>
+          </div>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="marketing" />
+          <span class="consent-text">
+            <strong>Yes, keep me in the loop.</strong>
+            I'd like to receive product news, feature updates, and occasional promotional offers
+            from Vanta Interactive by email. I understand I can unsubscribe at any time using the
+            link in any message, and that my information will be handled in accordance with the
+            <a href="#" id="open-privacy">Privacy Policy</a>. (Optional — you'll still get your result.)
+          </span>
+        </label>
+
+        <p class="legal-fine">
+          By tapping “Reveal My Moniker” you confirm you are 18+, that this is a parody
+          entertainment experience generated by AI for amusement only, and that you agree to our
+          <a href="#" id="open-terms">Terms of Use</a> and <a href="#" id="open-privacy2">Privacy Policy</a>.
+          Results are fictional and not a judgment of any real person.
+        </p>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block" id="submit-btn">
+          Reveal My Moniker
+        </button>
+      </form>
+    </section>
+
+    <!-- ===== SCREEN 3: ANALYZING ===== -->
+    <section class="screen screen--loading" id="screen-loading" aria-label="Analyzing">
+      <div class="scanner">
+        <img id="scan-img" alt="" />
+        <div class="scan-line"></div>
+        <div class="scan-grid"></div>
+      </div>
+      <h2 class="screen-title" id="loading-headline">Reading the room…</h2>
+      <p class="screen-lede" id="loading-status">Calibrating the vision engine</p>
+    </section>
+
+    <!-- ===== SCREEN 4: RESULT ===== -->
+    <section class="screen screen--result" id="screen-result" aria-label="Your result">
+      <div class="result-card" id="result-card">
+        <div class="result-card__top">
+          <span class="result-card__kicker">OFFICIAL MONIKER CARD</span>
+          <span class="result-card__conf" id="result-conf">—</span>
+        </div>
+        <div class="result-photo"><img id="result-img" alt="Your photo" /></div>
+        <p class="result-greeting">Ladies and gentlemen, presenting…</p>
+        <h2 class="result-nickname" id="result-nickname">—</h2>
+        <p class="result-tagline" id="result-tagline">—</p>
+        <ul class="result-traits" id="result-traits"></ul>
+        <p class="result-rationale" id="result-rationale">—</p>
+        <div class="result-foot">
+          <span class="result-foot__brand">MONIKER · Vanta Interactive</span>
+          <span class="result-foot__name" id="result-name"></span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn--primary btn--block" id="share-btn">Share my Moniker</button>
+        <button class="btn btn--ghost btn--block" id="again-btn">Try another photo</button>
+      </div>
+      <p class="result-disclaimer">For entertainment only. Generated by AI. Not a real evaluation of any person.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Vanta Interactive</span>
+    <span class="footer-dot">·</span>
+    <a href="#" id="open-terms2">Terms</a>
+    <span class="footer-dot">·</span>
+    <a href="#" id="open-privacy3">Privacy</a>
+  </footer>
+
+  <!-- Legal modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal__head">
+        <h3 id="modal-title">Legal</h3>
+        <button class="modal__close" id="modal-close" aria-label="Close">✕</button>
+      </header>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
