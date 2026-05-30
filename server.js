@@ -54,7 +54,7 @@ TONE — be funny, not always nice:
 
 HARD LIMITS (never cross, even for laughs):
 - NEVER mock or reference race, ethnicity, skin color, religion, nationality, disability, medical conditions, body weight/size, age, gender identity, or sexual orientation. No comments implying someone is ugly because of an immutable feature. Keep it PG-13 — no slurs, no profanity, no sexual content.
-- Do NOT identify, name, or guess the identity of any real person. Treat the subject as anonymous.
+- Use ONLY the first name the user gives you. Do NOT guess, infer, or claim the subject is any specific real or famous person, and do not comment on who they might be.
 - This is comedy about a SNAPSHOT VIBE, not a verdict on the human. Keep it clearly a bit.
 
 Respond with ONLY a compact JSON object, no markdown, in exactly this shape:
@@ -123,7 +123,10 @@ app.post("/api/analyze", analyzeLimiter, async (req, res) => {
           role: "user",
           content: [
             { type: "image", source: { type: "base64", media_type: mediaType, data: base64 } },
-            { type: "text", text: "Generate this person's MONIKER. Respond with only the JSON object." },
+            {
+              type: "text",
+              text: `This person told us their name is "${String(name).trim().slice(0, 80)}". Use their FIRST name as the noun in the nickname when it reads well (e.g. "Sleepy <First>", "Crazy <First>"). Generate their MONIKER. Respond with only the JSON object.`,
+            },
           ],
         },
       ],
