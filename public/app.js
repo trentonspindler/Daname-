@@ -96,10 +96,12 @@ form.addEventListener("submit", async (e) => {
 
   const name = $("name").value.trim();
   const email = $("email").value.trim();
+  const linkedin = $("linkedin").value.trim();
   const marketingOptIn = $("marketing").checked;
 
   if (!name) return showError("Please tell us your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Please enter a valid email address.");
+  if (linkedin && !/linkedin\.com\//i.test(linkedin)) return showError("That doesn't look like a LinkedIn URL. Leave it blank or paste your profile link.");
   if (!imageDataUrl) return showError("Please add a photo first.");
 
   submitBtn.classList.add("is-busy");
@@ -114,7 +116,7 @@ form.addEventListener("submit", async (e) => {
     const res = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, marketingOptIn, image: imageDataUrl }),
+      body: JSON.stringify({ name, email, linkedin, marketingOptIn, image: imageDataUrl }),
     });
     const data = await res.json();
 

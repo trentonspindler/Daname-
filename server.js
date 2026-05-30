@@ -92,13 +92,17 @@ app.post("/api/analyze", analyzeLimiter, async (req, res) => {
       return res.status(503).json({ error: "The service isn't configured yet. (Missing API key.)" });
     }
 
-    const { name, email, marketingOptIn, image } = req.body || {};
+    const { name, email, linkedin, marketingOptIn, image } = req.body || {};
 
     if (!name || typeof name !== "string" || name.trim().length < 1) {
       return res.status(400).json({ error: "Please tell us your name." });
     }
     if (!email || !EMAIL_RE.test(email)) {
       return res.status(400).json({ error: "Please enter a valid email address." });
+    }
+    const linkedinUrl = typeof linkedin === "string" ? linkedin.trim().slice(0, 300) : "";
+    if (linkedinUrl && !/linkedin\.com\//i.test(linkedinUrl)) {
+      return res.status(400).json({ error: "That doesn't look like a LinkedIn URL." });
     }
     if (!image || typeof image !== "string" || !image.startsWith("data:image/")) {
       return res.status(400).json({ error: "Please add a photo first." });
@@ -125,7 +129,12 @@ app.post("/api/analyze", analyzeLimiter, async (req, res) => {
             { type: "image", source: { type: "base64", media_type: mediaType, data: base64 } },
             {
               type: "text",
-              text: `This person told us their name is "${String(name).trim().slice(0, 80)}". Use their FIRST name as the noun in the nickname when it reads well (e.g. "Sleepy <First>", "Crazy <First>"). Generate their MONIKER. Respond with only the JSON object.`,
+              text:
+                `This person told us their name is "${String(name).trim().slice(0, 80)}". Use their FIRST name as the noun in the nickname when it reads well (e.g. "Sleepy <First>", "Crazy <First>").` +
+                (linkedinUrl
+                  ? ` They also shared this LinkedIn URL: ${linkedinUrl} . You cannot open it, but you may use obvious clues from the URL slug itself (such as a name, title, or company hinted in the path) as light extra flavor. Do not invent facts or claim to know who they are.`
+                  : "") +
+                ` Generate their MONIKER. Respond with only the JSON object.`,
             },
           ],
         },
@@ -141,6 +150,7 @@ app.post("/api/analyze", analyzeLimiter, async (req, res) => {
       ts: new Date().toISOString(),
       name: String(name).slice(0, 120),
       email: String(email).slice(0, 200),
+      linkedin: linkedinUrl,
       marketingOptIn: Boolean(marketingOptIn),
       nickname: result.nickname,
       ip: req.ip,

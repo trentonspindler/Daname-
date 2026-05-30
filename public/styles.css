@@ -137,6 +137,7 @@ body {
 #moniker-form { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field-label { font-size: 13px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.2px; }
+.field-opt { font-style: normal; font-weight: 400; color: var(--ink-faint); }
 .field input {
   font-family: inherit; font-size: 16px; color: var(--ink);
   background: var(--card); border: 1px solid var(--line);
